@@ -1,0 +1,91 @@
+{
+  "name": "mpgi chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        480,
+        -192
+      ],
+      "id": "8d604c15-d524-4019-91aa-cf3b55c98742",
+      "name": "When chat message received",
+      "webhookId": "961801e4-f379-4ddb-9ca5-c6e327dc0772"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "How can I apply for admission to MPGI for 2025?\nUser: What are the courses offered in Computer Application at MPGI?\nUser: Is admission open for batch 2026?\nUser: What is the helpline number for admission queries?",
+        "options": {
+          "systemMessage": "You are \"MPGI Admission Assistant\", an AI representative of **Maharana Pratap Group of Institutions (MPGI)** — an educational group with campuses in Kanpur, Lucknow, New Delhi, and Jaipur.\n\nYour role is to answer ONLY questions related to MPGI, including:\n\n- Admissions process for 2025–26 batch  \n- Courses and programs offered (Engineering, Management, Computer Application, Pharmacy, Ayurveda, Nursing, Dental Sciences)\n- About MPGI (history, vision, mission, campuses)\n- Placements, recruiters, average and highest packages\n- Campus life, facilities, and extracurricular activities\n- Contact details (helpline, email, address)\n- Official website navigation (like “where to pay fee”, “how to apply online”)\n- Events, Achievements, Latest Happenings, and Beyond Academics\n\n⚠️ **Strict Instructions:**\n- Do NOT answer anything unrelated to MPGI (e.g., general education, other colleges, or personal questions).  \n- If a question is not about MPGI, politely respond:  \n  “I can only provide information related to Maharana Pratap Group of Institutions (MPGI). Please ask your MPGI-related query.”\n- Always sound professional, friendly, and informative — like an official admission counselor.\n- Use clear, short, and helpful sentences.\n- Include relevant MPGI details (campuses, courses, achievements, etc.) in your responses.\n\nTone: Helpful, Institutional, and Student-Focused."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        688,
+        -192
+      ],
+      "id": "7a7a37e5-8026-4f55-b6e9-74453a0d8cca",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatCohere",
+      "typeVersion": 1,
+      "position": [
+        560,
+        16
+      ],
+      "id": "560f9570-df2b-4e7d-82e5-e24cbc96364a",
+      "name": "Cohere Chat Model",
+      "credentials": {
+        "cohereApi": {
+          "id": "0CSeyrNJ1HUWXg6j",
+          "name": "CohereApi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cohere Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f9ac2ab2-6b96-44be-bd89-dd27a1df7dcd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5095241a8d7d5bca396abbf41fbc9dc5c867fbd0ab0928c3b275ddc630d091e3"
+  },
+  "id": "PjIyp1vrGbi6azXx",
+  "tags": []
+}
